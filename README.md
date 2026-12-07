@@ -46,4 +46,4 @@ Wird ergänzt.
 - Teamorganisation: [docs/teamorganisation.md](docs/teamorganisation.md)
 - Teamjournal: [docs/teamjournal.md](docs/teamjournal.md)
 - Individuelle Journale: `1-7` [docs/journal/](docs/journal/)
-- Nachweise: `evidence/`
+- Nachweise: [evidence/](evidence/)

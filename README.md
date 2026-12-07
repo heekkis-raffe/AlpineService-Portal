@@ -1,2 +1,49 @@
-# AlpineService-Portal
-Swiss Modul 169 – LB3 Group Project
+# AlpineService Portal
+
+## Projektinformationen
+- **Modul:** 169
+- **Auftrag:** LB3 - Integriertes Container-Projekt
+- **Projekt:** AlpineService Portal
+- **Teamgrösse:** 7 Personen
+
+## Projektbeschreibung
+Ziel dieses Projekts ist die Entwicklung und Bereitstellung eines containerisierten AlpineService Portals mit Docker.
+
+## Teamorganisation
+Die Rollen, Verantwortlichkeiten und Projektplanung sind in [docs/teamorganisation.md](docs/teamorganisation.md) dokumentiert.
+
+## Architektur
+Wird ergänzt.
+
+## Netzwerk und Sicherheit
+Wird ergänzt.
+
+## Frontend und Reverse Proxy
+Wird ergänzt.
+
+## API-Service
+Wird ergänzt.
+
+## Datenbank und Persistenz
+Wird ergänzt.
+
+## Installation und Deployment
+Wird ergänzt.
+
+## Monitoring und Fehlerbehebung
+Wird ergänzt.
+
+## Tests
+Wird ergänzt.
+
+## Backup und Wiederherstellung
+Wird ergänzt.
+
+## Teammitglieder
+Wird ergänzt.
+
+## Projektdokumentation
+- Teamorganisation: `docs/teamorganisation.md`
+- Teamjournal: `docs/teamjournal.md`
+- Individuelle Journale: `docs/journal/`
+- Nachweise: `evidence/`

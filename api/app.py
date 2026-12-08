@@ -6,7 +6,8 @@ Endpunkte:
   POST   /api/items          neuen Eintrag speichern
   PUT    /api/items/<id>     Eintrag aktualisieren
   DELETE /api/items/<id>     Eintrag löschen
-  GET    /health             Healthcheck (Container lebt + DB-Status)
+  GET    /health             Liveness: API-Prozess lebt (ohne DB, für Docker-Healthcheck)
+  GET    /ready              Readiness: Datenbank erreichbar? (200 oder 503)
 
 Fehlercodes: 400 Bad Request, 401 Unauthorized, 404 Not Found, 413 Payload Too Large,
              503 Service Unavailable (DB-Problem)
@@ -155,16 +156,19 @@ def internal(e):
 # ---------- Healthcheck ----------
 @app.get("/health")
 def health():
-    db_ok = True
-    try:
-        with db_cursor() as cur:
-            cur.execute("SELECT 1")
-    except psycopg2.OperationalError:
-        db_ok = False
-    # 200 = API-Container lebt. DB-Status separat, damit ein DB-Ausfall
-    # nicht den API-Container als "unhealthy" markiert (sauberer 503 statt Neustart).
-    return jsonify({"status": "ok", "version": APP_VERSION,
-                    "database": "up" if db_ok else "down"}), 200
+    """Liveness-Check für den Docker-HEALTHCHECK.
+    Prüft bewusst NICHT die Datenbank: Ist die DB weg, soll Docker die API
+    nicht als "unhealthy" markieren oder neu starten - der Fehler liegt dann in der DB.
+    Antwortet dadurch immer sofort (kein Warten auf DNS/DB-Timeout)."""
+    return jsonify({"status": "ok", "version": APP_VERSION}), 200
+
+
+@app.get("/ready")
+def ready():
+    """Readiness-Check: Ist die Datenbank erreichbar? 200 = ja, 503 = nein."""
+    with db_cursor() as cur:  # OperationalError -> globaler Handler -> 503
+        cur.execute("SELECT 1")
+    return jsonify({"status": "ready", "database": "up"}), 200
 
 
 # ---------- CRUD-Endpunkte ----------

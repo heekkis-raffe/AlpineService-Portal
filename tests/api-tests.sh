@@ -16,6 +16,7 @@ run() {
 }
 
 run "A1 Health (200)"              "$BASE/health"
+run "A1b Ready/DB (200)"           "$BASE/ready"
 run "A2 GET alle Items (200)"      "$BASE/api/items"
 run "A3 POST neues Item (201)"     -X POST -H "X-API-Key: $KEY" -H "$JSON" \
                                    -d '{"name":"Testservice","description":"von api-tests.sh"}' "$BASE/api/items"
@@ -31,5 +32,6 @@ run "A8 POST ohne API-Key (401)"   -X POST -H "$JSON" -d '{"name":"x"}' "$BASE/a
 echo "=== A9 DB-Ausfall (503) - manuell ==="
 echo "  docker compose stop db"
 echo "  curl -i $BASE/api/items          -> erwartet 503"
+echo "  curl -i $BASE/ready              -> erwartet 503"
 echo "  docker compose ps api            -> API bleibt (healthy)"
 echo "  docker compose start db          -> wieder 200"

@@ -73,12 +73,17 @@ def test_sicherheitsheader(client):
 
 @pytest.mark.skipif(WITH_DB, reason="nur ohne Datenbank")
 def test_db_ausfall_503(client):
-    r = client.get("/api/items")
-    assert r.status_code == 503
-    assert client.get("/health").json["database"] == "down"
+    assert client.get("/api/items").status_code == 503
+    assert client.get("/ready").status_code == 503
+    assert client.get("/health").status_code == 200  # API lebt trotzdem
 
 
 # ---------- mit Datenbank ----------
+@pytest.mark.skipif(not WITH_DB, reason="TEST_WITH_DB=1 nicht gesetzt")
+def test_ready_mit_db_200(client):
+    assert client.get("/ready").status_code == 200
+
+
 @pytest.mark.skipif(not WITH_DB, reason="TEST_WITH_DB=1 nicht gesetzt")
 def test_crud_ablauf(client):
     r = client.post("/api/items", json={"name": "pytest", "description": "a"}, headers=KEY)

@@ -5,3 +5,9 @@ __pycache__/
 *.pyc
 node_modules/
 .DS_Store
+
+secrets/
+
+# Backups der Datenbank
+backups/
+*.sql.gz

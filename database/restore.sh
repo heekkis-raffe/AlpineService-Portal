@@ -2,4 +2,4 @@
 
 docker compose exec -T db psql -U postgres alpine < backups/alpine_backup.sql
 
-echo "Restore abgeschlossen"
+echo "Restore erfolgreich abgeschlossen."

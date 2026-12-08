@@ -23,7 +23,8 @@ Client ──HTTP :8080──> frontend (Nginx) ──/api/──> api:5000 ─�
 | Volume | keines (zustandslos, Daten liegen in der DB) |
 | Variablen | `DB_HOST=db`, `DB_PORT=5432`, `DB_NAME=alpine`, `DB_USER_FILE`, `DB_PASSWORD_FILE`, `API_KEY_FILE`, `LOG_LEVEL` |
 | Secrets | `db_user`, `db_password`, `api_key` (unter `/run/secrets/`) |
-| Healthcheck | `GET /health` alle 15 s, Timeout 3 s, 3 Versuche |
+| Healthcheck | `GET /health` (Liveness, ohne DB) alle 15 s, Timeout 3 s, 3 Versuche |
+| Readiness | `GET /ready` prüft die DB-Verbindung (200/503) |
 | Benutzer im Container | `appuser` (Non-Root) |
 | Limits | 0.5 CPU, 256 MB RAM (Begründung siehe `compose-api-snippet.yaml`) |
 
@@ -31,7 +32,8 @@ Client ──HTTP :8080──> frontend (Nginx) ──/api/──> api:5000 ─�
 
 | Methode | Pfad | API-Key nötig | Body (JSON) | Erfolg | Fehler |
 |---|---|---|---|---|---|
-| GET | `/health` | nein | – | 200 `{"status":"ok","version":"1.0.0","database":"up"}` | – |
+| GET | `/health` | nein | – | 200 `{"status":"ok","version":"1.0.0"}` | – |
+| GET | `/ready` | nein | – | 200 `{"status":"ready","database":"up"}` | 503 |
 | GET | `/api/items` | nein | – | 200 Liste | 503 |
 | GET | `/api/items/<id>` | nein | – | 200 Item | 404, 503 |
 | POST | `/api/items` | **ja** | `{"name":"…","description":"…"}` | 201 neues Item | 400, 401, 413, 503 |
@@ -99,7 +101,21 @@ GRANT USAGE, SELECT ON SEQUENCE items_id_seq TO api_user;
 
 Alle Fehler haben dasselbe Format: `{"error": "…", "status": 400}`.
 
-**Warum gibt `/health` bei DB-Ausfall trotzdem 200?** Der Healthcheck zeigt, ob der **API-Container** funktioniert. Wäre die API bei einem DB-Ausfall `unhealthy`, würde Docker sie unnötig neu starten, obwohl der Fehler in der DB liegt. Den DB-Zustand zeigt das Feld `database: up/down`, und die Fach-Endpunkte antworten sauber mit 503.
+**Warum zwei Checks (`/health` und `/ready`)?**
+- `/health` (Liveness) zeigt nur, ob der **API-Prozess** lebt, und fragt die DB bewusst **nicht** ab. Er wird vom Docker-HEALTHCHECK verwendet.
+- `/ready` (Readiness) prüft die **Datenbankverbindung** und antwortet mit 200 oder 503.
+
+Wäre die API bei einem DB-Ausfall `unhealthy`, würde Docker sie unnötig neu starten, obwohl der Fehler in der DB liegt. Ausserdem würde ein DB-Check im Healthcheck bei fehlender DB länger dauern als das Timeout (siehe Störung S-API-01).
+
+**Störung S-API-01 (beim eigenen Test gefunden und behoben):**
+
+| Feld | Inhalt |
+|---|---|
+| Symptom | Container `api-test` nach 1 Minute `(unhealthy)`, obwohl der Prozess lief und `whoami` = `appuser` |
+| Ursache | `/health` versuchte bei jedem Check eine DB-Verbindung zu `db`. Ohne DB dauerten Namensauflösung und Verbindungsversuch länger als das Healthcheck-Timeout (2–3 s). |
+| Analyse | `docker ps` zeigte unhealthy, `docker inspect --format '{{json .State.Health}}' api-test` zeigte Timeouts |
+| Korrektur | `/health` prüft nur noch den Prozess; neuer Endpunkt `/ready` für den DB-Status |
+| Retest | Image neu gebaut, `docker ps` zeigt `(healthy)`, `/ready` ohne DB → 503, pytest grün |
 
 ## 7. Umgesetzte Sicherheitsmassnahmen
 
@@ -123,7 +139,7 @@ docker image ls alpineservice/api              # Tag prüfen
 docker compose up -d api                       # starten (db muss healthy sein)
 docker compose ps api                          # Status: running (healthy)
 ```
-Neue Version: `APP_VERSION` in compose und den Image-Tag erhöhen (z. B. `1.0.1`), neu bauen und `docker compose up -d api` ausführen. `/health` zeigt danach die neue Version.
+Neue Version: `APP_VERSION` in compose und den Image-Tag erhöhen (z. B. `1.0.1`), neu bauen und `docker compose up -d api` ausführen. `/health` zeigt danach die neue Version im Feld `version`.
 
 ## 9. Logging
 gunicorn-Access-Log und App-Log gehen nach stdout:
@@ -134,12 +150,12 @@ Geloggt werden: jede Anfrage (Access-Log), erstellte/geänderte/gelöschte Items
 
 ## 10. Tests
 
-**Automatisch (pytest, 16 Tests):**
+**Automatisch (pytest, 17 Tests):**
 ```bash
 pip install pytest flask psycopg2-binary
 pytest -v tests/test_api.py | tee evidence/api/pytest.txt
 ```
-Ohne DB werden Validierung, 401, 413, 404, Header und 503 geprüft. Mit `TEST_WITH_DB=1` und den DB-Variablen läuft zusätzlich der komplette CRUD-Ablauf.
+Ohne DB werden Validierung, 401, 413, 404, Header und 503 geprüft (15 Tests). Mit `TEST_WITH_DB=1` und den DB-Variablen läuft zusätzlich der komplette CRUD-Ablauf.
 
 **Im laufenden System (über den Proxy):**
 ```bash
@@ -148,7 +164,7 @@ Ohne DB werden Validierung, 401, 413, 404, Header und 503 geprüft. Mit `TEST_WI
 
 | Nr | Test | Erwartung | Ergebnis | Nachweis |
 |---|---|---|---|---|
-| A1 | `GET /health` | 200, database=up | ☐ | evidence/api/api-tests.txt |
+| A1 | `GET /health` und `GET /ready` | beide 200 | ☐ | evidence/api/api-tests.txt |
 | A2 | `GET /api/items` | 200, Liste | ☐ | |
 | A3 | `POST` gültiges Item mit Key | 201 + id | ☐ | |
 | A4 | `GET /api/items/1` | 200 | ☐ | |
@@ -156,7 +172,7 @@ Ohne DB werden Validierung, 401, 413, 404, Header und 503 geprüft. Mit `TEST_WI
 | A6 | `POST` ohne name / kein JSON | 400 | ☐ | |
 | A7 | unbekannte ID (GET/DELETE) | 404 | ☐ | |
 | A8 | `POST` ohne API-Key | 401 | ☐ | |
-| A9 | `docker compose stop db`, dann `GET /api/items` | 503, API bleibt healthy | ☐ | Screenshot |
+| A9 | `docker compose stop db`, dann `GET /api/items` und `/ready` | beide 503, `/health` 200, API bleibt healthy | ☐ | Screenshot |
 | A10 | `docker compose exec api whoami` | `appuser` | ☐ | Screenshot |
 | A11 | `curl http://localhost:5000/health` vom Host | Verbindung abgelehnt | ☐ | Screenshot |
 | A12 | `pytest -v tests/test_api.py` | alle bestanden | ☐ | evidence/api/pytest.txt |
@@ -171,11 +187,12 @@ Diese Zeilen trage ich auch in `docs/testkonzept.md` (Person 6) ein.
 | 502 Bad Gateway vom Proxy | API-Container läuft nicht oder falscher Upstream in Nginx | `docker compose ps api`, Nginx-Config `proxy_pass http://api:5000` |
 | 401 obwohl Key gesendet | falscher Schlüssel, Leerzeichen/Zeilenumbruch in der Datei | `cat -A secrets/api_key.txt`, Header-Name `X-API-Key` |
 | 500 bei POST | Tabelle `items` fehlt oder `api_user` hat keine Rechte | `docker compose exec db psql -U … -c '\dp items'` |
-| API `unhealthy` | gunicorn startet nicht (Fehler im Code/Paket) | `docker compose logs api`, `docker inspect --format '{{json .State.Health}}' <container>` |
+| API `unhealthy` | gunicorn startet nicht (Fehler im Code/Paket) oder Healthcheck zu langsam (siehe S-API-01) | `docker compose logs api`, `docker inspect --format '{{json .State.Health}}' <container>` |
 
 ## 12. Fragen für das Fachgespräch (selbst üben)
 - Warum `db` statt `localhost` als Host? (Jeder Container hat eigenes `localhost`; Docker-DNS löst Servicenamen im gleichen Netz auf.)
 - Warum ist die API in zwei Netzen? (Proxy erreicht sie über `frontend-net`, die DB nur über `backend-net`. Der Proxy kann so die DB nicht direkt erreichen.)
 - Was ist der Unterschied zwischen 401 und 503?
+- Was ist der Unterschied zwischen `/health` und `/ready`? (Liveness vs. Readiness, siehe Abschnitt 6.)
 - Warum gunicorn statt `flask run`? (Flask-Dev-Server ist nicht für Produktion gedacht, gunicorn hat mehrere Worker.)
 - Was passiert bei `docker compose stop db` genau, und wie erkennt man es im Log?

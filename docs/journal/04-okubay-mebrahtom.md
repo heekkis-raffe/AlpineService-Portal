@@ -10,4 +10,4 @@
 | | Dockerfile | fest versioniertes slim-Image, Non-Root, Healthcheck, gunicorn | Commit `api: Dockerfile mit Non-Root und Healthcheck` | |
 | | Tests | pytest + api-tests.sh, DB-Ausfall getestet | Commit `test: API-Tests`, evidence/api/ | |
 | | Doku | docs/04-api.md, README-Abschnitt API, Testkonzept-Zeilen | Commit `docs: API-Dokumentation` | |
-| | Störungsanalyse | | | |
+| | Störungsanalyse S-API-01 | Container war `unhealthy`: /health wartete auf DB-Timeout. /health ohne DB, neuer Endpunkt /ready | Commit `api: Healthcheck ohne DB-Abhängigkeit, Readiness-Endpunkt /ready` | Retest: healthy ✅ |

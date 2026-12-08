@@ -1,9 +1,17 @@
 CREATE TABLE items (
-  id SERIAL PRIMARY KEY,
-  name VARCHAR(100) NOT NULL,
-  description TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON items TO api_user;
-GRANT USAGE, SELECT ON SEQUENCE items_id_seq TO api_user;
+GRANT CONNECT ON DATABASE alpine TO api_user;
+GRANT USAGE ON SCHEMA public TO api_user;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON items
+TO api_user;
+
+GRANT USAGE, SELECT
+ON SEQUENCE items_id_seq
+TO api_user;

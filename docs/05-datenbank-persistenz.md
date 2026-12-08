@@ -38,3 +38,19 @@ Volume konfigurieren
 Persistenz testen
 Backup-Skript erstellen
 Restore-Skript erstellen
+
+Absprachen mit Person 2
+Image: postgres:17-alpine
+Netzwerk: backend-net
+Volume: db_data
+Keine veröffentlichten Ports
+Docker Secrets für Passwörter
+api_user mit Minimalrechten
+
+
+Absprachen mit Person 4
+Datenbank: alpine
+Servicename: db
+Port: 5432
+Tabelle: items
+API-Benutzer: api_user

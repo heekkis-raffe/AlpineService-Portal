@@ -24,3 +24,10 @@ Probleme / Nächster Schritt
 
 Abstimmung mit Person 6 wegen compose.yaml
 PostgreSQL testen
+
+| Datum | Aufgabe | Was habe ich gemacht? | Ergebnis |
+|---|---|---|---|
+| 07.12. | Umgebung | Ubuntu-VM mit Docker und Git eingerichtet, SSH und feste IP konfiguriert | VM bereit |
+| 07.12. | Repo | Branch `feature/db-persistenz`, Ordnerstruktur und Dateien angelegt | gepusht |
+| 09.12. | Datenbank | `api_user`, Docker Secrets, Schema und Beispieldaten erstellt | DB startet `healthy` |
+| 09.12. | Tests | Persistenz, Backup/Restore und Sicherheit getestet | Nachweise in `evidence/datenbank/` |

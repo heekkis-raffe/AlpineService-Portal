@@ -1,0 +1,18 @@
+         List of relations
+ Schema | Name  | Type  |  Owner   
+--------+-------+-------+----------
+ public | items | table | postgres
+(1 row)
+
+                             List of roles
+ Role name |                         Attributes                         
+-----------+------------------------------------------------------------
+ api_user  | 
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+ id |    name    |      description      |          created_at           
+----+------------+-----------------------+-------------------------------
+  1 | Beispiel 1 | Erster Testdatensatz  | 2026-12-09 11:19:38.486029+00
+  2 | Beispiel 2 | Zweiter Testdatensatz | 2026-12-09 11:19:38.486029+00
+(2 rows)
+

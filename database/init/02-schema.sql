@@ -15,3 +15,7 @@ TO api_user;
 GRANT USAGE, SELECT
 ON SEQUENCE items_id_seq
 TO api_user;
+
+INSERT INTO items (name, description) VALUES
+  ('Beispiel 1', 'Erster Testdatensatz'),
+  ('Beispiel 2', 'Zweiter Testdatensatz');

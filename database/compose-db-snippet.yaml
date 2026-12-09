@@ -1,24 +1,34 @@
-db:
-  image: postgres:17-alpine
-  user: postgres
+services:
+  db:
+    image: postgres:17.12-alpine
+    user: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: alpine
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+      - db_app_password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d alpine"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
-  environment:
-    POSTGRES_DB: alpine
-    POSTGRES_USER: postgres
-    POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+  db_app_password:
+    file: ./secrets/db_app_password.txt
 
-  secrets:
-    - db_password
+volumes:
+  db_data:
 
-  volumes:
-    - db_data:/var/lib/postgresql/data
-    - ./database/init:/docker-entrypoint-initdb.d:ro
-
-  networks:
-    - backend-net
-
-  healthcheck:
-    test: ["CMD-SHELL", "pg_isready -U postgres -d alpine"]
-    interval: 10s
-    timeout: 5s
-    retries: 5
+networks:
+  backend-net:

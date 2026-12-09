@@ -1,6 +1,5 @@
 # Datenbank & Persistenz (Person 5)
 
-<<<<<<< HEAD
 ## Überblick
 | Angabe | Wert |
 |---|---|
@@ -11,7 +10,15 @@
 | Datenbankname | `alpine` |
 | Benutzer | `postgres` (Admin, nur für Init und Backup), `api_user` (API, minimale Rechte) |
 
+## Verwendete Technologie
+- PostgreSQL 17.12
+- Docker und Docker Compose
+- Docker Volume (Persistenz)
+- Docker Secrets (Passwörter)
+
 ## Tabelle `items`
+Die API verwendet folgende Tabelle:
+
 | Spalte | Typ |
 |---|---|
 | id | SERIAL, Primärschlüssel |
@@ -39,6 +46,14 @@ Die Dateien in `database/init/` laufen in dieser Reihenfolge, aber nur beim erst
 - Datenbankprozess läuft nicht als root (UID 70, `user: postgres`).
 - Feste Image-Version, Benutzer mit minimalen Rechten.
 
+## Absprachen mit Person 2
+- Image: `postgres:17.12-alpine` (feste Version)
+- Netzwerk: `backend-net`
+- Volume: `db_data`
+- Keine veröffentlichten Ports
+- Docker Secrets für Passwörter
+- `api_user` mit Minimalrechten
+
 ## Tests und Ergebnisse (Nachweise in `evidence/datenbank/`)
 | Test | Ergebnis | Nachweis |
 |---|---|---|
@@ -61,55 +76,6 @@ Beide Skripte im Repo-Hauptordner ausführen:
 ./database/restore.sh backups/<datei>.sql     # stellt die Daten wieder her
 ```
 Das Backup wird mit `pg_dump --clean --if-exists` erstellt, ein Restore auf einer bestehenden Datenbank ist deshalb möglich. Die Backup-Dateien sind in `.gitignore`.
-=======
-
-Verwendete Technologie
-
-- PostgreSQL
-- Docker
-- Docker Volume
-
-Datenbank
-Datenbankname: alpine
-
-Servicename:
-
-db
-Port: 5432 (nur intern)
-Netzwerk: backend-net
-
-Tabelle items
-Die API verwendet folgende Tabelle:
-
-- id
-- name
-- description
-- created_at
-
-Benutzer und Berechtigungen
-Der Benutzer api_user erhält folgende Rechte:
-
-SELECT
-INSERT
-UPDATE
-DELETE
-
-Nächste Arbeiten
-
-- Volume konfigurieren
-- Persistenz testen
-- Backup-Skript erstellen
-- Restore-Skript erstellen
-
-Absprachen mit Person 2
-
-Image: postgres:17-alpine
-Netzwerk: backend-net
-Volume: db_data
-Keine veröffentlichten Ports
-Docker Secrets für Passwörter
-api_user mit Minimalrechten
->>>>>>> d854303929171d3f5529b12f917aa573ce2fe150
 
 ## Schnittstellen zum Team
 - Person 4 (API): Host `db`, Port 5432, DB `alpine`, Benutzer `api_user`, Passwort aus dem Secret `db_app_password`.

@@ -21,8 +21,8 @@ Client ──HTTP :8080──> frontend (Nginx) ──/api/──> api:5000 ─�
 | Port | `5000/tcp`, **nur intern**, nicht am Host veröffentlicht |
 | Netze | `frontend-net` (Proxy → API), `backend-net` (API → DB) |
 | Volume | keines (zustandslos, Daten liegen in der DB) |
-| Variablen | `DB_HOST=db`, `DB_PORT=5432`, `DB_NAME=alpine`, `DB_USER_FILE`, `DB_PASSWORD_FILE`, `API_KEY_FILE`, `LOG_LEVEL` |
-| Secrets | `db_user`, `db_password`, `api_key` (unter `/run/secrets/`) |
+| Variablen | `DB_HOST=db`, `DB_PORT=5432`, `DB_NAME=alpine`, `DB_USER=api_user`, `DB_PASSWORD_FILE=/run/secrets/db_app_password`, `API_KEY_FILE=/run/secrets/api_key`, `LOG_LEVEL` |
+| Secrets | `db_app_password` (von Person 5), `api_key` (unter `/run/secrets/`) |
 | Healthcheck | `GET /health` (Liveness, ohne DB) alle 15 s, Timeout 3 s, 3 Versuche |
 | Readiness | `GET /ready` prüft die DB-Verbindung (200/503) |
 | Benutzer im Container | `appuser` (Non-Root) |
@@ -72,7 +72,8 @@ mkdir -p secrets && openssl rand -hex 32 > secrets/api_key.txt
 
 ## 5. Datenbankverbindung
 - Verbindung über den **Servicenamen `db`** (Docker-DNS im `backend-net`), nicht über `localhost` oder eine IP.
-- Zugangsdaten werden **nicht im Code** gespeichert. `read_secret()` liest zuerst die Secret-Datei (`DB_PASSWORD_FILE=/run/secrets/db_password`), sonst die Umgebungsvariable.
+- Zugangsdaten werden **nicht im Code** gespeichert. `read_secret()` liest zuerst die Secret-Datei (`DB_PASSWORD_FILE=/run/secrets/db_app_password`), sonst die Umgebungsvariable.
+- Die API verbindet sich als **`api_user`**, nie als `postgres`. Die Vorgaben stammen von Person 5 (Tamara): Host `db`, Port `5432`, DB `alpine`, Image `postgres:17.12-alpine`.
 - Pro Anfrage wird eine Verbindung geöffnet und **immer** wieder geschlossen (`db_cursor()`): Commit bei Erfolg, Rollback bei Fehler. Ein Timeout von 3 s verhindert hängende Anfragen.
 
 Erwartete Tabelle (Init-Skript von Person 5):

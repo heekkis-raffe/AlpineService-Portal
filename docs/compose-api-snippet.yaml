@@ -1,5 +1,6 @@
 # Vorschlag für Person 6: Block "api" in compose.yaml
-# (Netz-, Secret- und Image-Namen mit Person 2 und 6 abstimmen)
+# Abgestimmt mit Person 5 (Tamara): Host db, Port 5432, DB alpine, User api_user,
+# Passwort aus /run/secrets/db_app_password. DB läuft mit postgres:17.12-alpine.
 services:
   api:
     build:
@@ -11,13 +12,12 @@ services:
       DB_HOST: db
       DB_PORT: "5432"
       DB_NAME: alpine
-      DB_USER_FILE: /run/secrets/db_user
-      DB_PASSWORD_FILE: /run/secrets/db_password
+      DB_USER: api_user                                # NICHT postgres (Least Privilege, Vorgabe Person 5)
+      DB_PASSWORD_FILE: /run/secrets/db_app_password   # Secret von Person 5
       API_KEY_FILE: /run/secrets/api_key
       LOG_LEVEL: INFO
     secrets:
-      - db_user
-      - db_password
+      - db_app_password
       - api_key
     networks:
       - frontend-net
@@ -41,10 +41,8 @@ services:
     restart: unless-stopped
 
 secrets:
-  db_user:
-    file: ./secrets/db_user.txt
-  db_password:
-    file: ./secrets/db_password.txt
+  # db_password und db_app_password sind schon im Snippet von Person 5 definiert
+  # (database/compose-db-snippet.yaml), hier nicht doppelt eintragen. Neu ist nur api_key:
   api_key:
     file: ./secrets/api_key.txt      # NICHT ins Git! (secrets/ in .gitignore)
 

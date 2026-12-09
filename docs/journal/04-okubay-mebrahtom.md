@@ -14,3 +14,4 @@
 | 08.12.2026 | Umgebung | Python 3.12, WSL und Docker Desktop installiert; Netzwerksperre (Socket-Fehler) durch Wiederholen umgangen | Docker läuft, hello-world ✅ | – |
 | 08.12.2026 | Git/GitHub | Branch `feature/person-4-api` auf `origin/dev` rebased, `.gitignore`-Konflikt gelöst, Push, README-Abschnitt | Pull Request #1 nach `dev`, Review: Trinity | Merge durch Person 1 |
 | 08.12.2026 | Test mit DB | Test-DB `postgres:16-alpine` im eigenen Netz, CRUD + 401 + 404 + DB-Ausfall getestet | A1–A3, A5–A10 ✅, Screenshots in evidence/api/ | SQL an Tamara (P5) geschickt; A4/A11 im Gesamttest |
+| 09.12.2026 | Abstimmung DB | Vorgaben von Tamara (P5) übernommen: User `api_user`, Passwort aus Secret `db_app_password` | compose-Snippet + Doku angepasst | Kevin (P6) übernimmt Snippet |

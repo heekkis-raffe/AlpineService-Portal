@@ -1,5 +1,6 @@
 # Datenbank & Persistenz (Person 5)
 
+<<<<<<< HEAD
 ## Überblick
 | Angabe | Wert |
 |---|---|
@@ -60,6 +61,55 @@ Beide Skripte im Repo-Hauptordner ausführen:
 ./database/restore.sh backups/<datei>.sql     # stellt die Daten wieder her
 ```
 Das Backup wird mit `pg_dump --clean --if-exists` erstellt, ein Restore auf einer bestehenden Datenbank ist deshalb möglich. Die Backup-Dateien sind in `.gitignore`.
+=======
+
+Verwendete Technologie
+
+- PostgreSQL
+- Docker
+- Docker Volume
+
+Datenbank
+Datenbankname: alpine
+
+Servicename:
+
+db
+Port: 5432 (nur intern)
+Netzwerk: backend-net
+
+Tabelle items
+Die API verwendet folgende Tabelle:
+
+- id
+- name
+- description
+- created_at
+
+Benutzer und Berechtigungen
+Der Benutzer api_user erhält folgende Rechte:
+
+SELECT
+INSERT
+UPDATE
+DELETE
+
+Nächste Arbeiten
+
+- Volume konfigurieren
+- Persistenz testen
+- Backup-Skript erstellen
+- Restore-Skript erstellen
+
+Absprachen mit Person 2
+
+Image: postgres:17-alpine
+Netzwerk: backend-net
+Volume: db_data
+Keine veröffentlichten Ports
+Docker Secrets für Passwörter
+api_user mit Minimalrechten
+>>>>>>> d854303929171d3f5529b12f917aa573ce2fe150
 
 ## Schnittstellen zum Team
 - Person 4 (API): Host `db`, Port 5432, DB `alpine`, Benutzer `api_user`, Passwort aus dem Secret `db_app_password`.

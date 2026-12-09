@@ -164,18 +164,20 @@ Ohne DB werden Validierung, 401, 413, 404, Header und 503 geprüft (15 Tests). M
 
 | Nr | Test | Erwartung | Ergebnis | Nachweis |
 |---|---|---|---|---|
-| A1 | `GET /health` und `GET /ready` | beide 200 | ☐ | evidence/api/api-tests.txt |
-| A2 | `GET /api/items` | 200, Liste | ☐ | |
-| A3 | `POST` gültiges Item mit Key | 201 + id | ☐ | |
-| A4 | `GET /api/items/1` | 200 | ☐ | |
-| A5 | `PUT` Item mit Key | 200, geändert | ☐ | |
-| A6 | `POST` ohne name / kein JSON | 400 | ☐ | |
-| A7 | unbekannte ID (GET/DELETE) | 404 | ☐ | |
-| A8 | `POST` ohne API-Key | 401 | ☐ | |
-| A9 | `docker compose stop db`, dann `GET /api/items` und `/ready` | beide 503, `/health` 200, API bleibt healthy | ☐ | Screenshot |
-| A10 | `docker compose exec api whoami` | `appuser` | ☐ | Screenshot |
-| A11 | `curl http://localhost:5000/health` vom Host | Verbindung abgelehnt | ☐ | Screenshot |
-| A12 | `pytest -v tests/test_api.py` | alle bestanden | ☐ | evidence/api/pytest.txt |
+| A1 | `GET /health` und `GET /ready` | beide 200 | ✅ 200 / 200 | evidence/api/A3-A8-crud-mit-db.png |
+| A2 | `GET /api/items` | 200, Liste | ✅ 200 | evidence/api/A3-A8-crud-mit-db.png |
+| A3 | `POST` gültiges Item mit Key | 201 + id | ✅ 201, id=1 | evidence/api/A3-A8-crud-mit-db.png |
+| A4 | `GET /api/items/1` | 200 | ☐ im Gesamttest | |
+| A5 | `PUT` Item mit Key | 200, geändert | ✅ 200, „Paket S“ → „Paket M“ | evidence/api/A3-A8-crud-mit-db.png |
+| A6 | `POST` ohne name / kein JSON | 400 | ✅ (pytest) | evidence/api/pytest.txt |
+| A7 | unbekannte ID (GET/DELETE) | 404 | ✅ 404 nach dem Löschen | evidence/api/A3-A8-crud-mit-db.png |
+| A8 | `DELETE` ohne API-Key | 401 | ✅ 401; mit Key 204 | evidence/api/A3-A8-crud-mit-db.png |
+| A9 | DB stoppen, dann `GET /api/items` und `/health`; DB starten, `/ready` | 503 / 200, API bleibt healthy, danach wieder up | ✅ 503, 200, healthy, up | evidence/api/A9-db-ausfall.png |
+| A10 | `docker exec api-test whoami` + `docker ps` | `appuser`, healthy | ✅ appuser, (healthy) | evidence/api/A10-healthcheck-healthy.png |
+| A11 | `curl http://localhost:5000/health` vom Host (mit compose, ohne `ports:`) | Verbindung abgelehnt | ☐ im Gesamttest | |
+| A12 | `pytest -v tests/test_api.py` | alle bestanden | ✅ 15 passed, 2 skipped (ohne DB) | evidence/api/pytest.txt |
+
+**Testumgebung (08.12.2026):** Windows 11, Docker Desktop 29.9.3, Image `alpineservice/api:1.0.0`, eigenes Testnetz `api-testnet` mit Test-Datenbank `postgres:16-alpine` (Tabelle und `api_user` wie in Abschnitt 5). Die Test-DB dient nur dem Einzeltest. Die produktive DB liefert Person 5. A4 und A11 folgen im Gesamttest mit compose und Reverse Proxy.
 
 Diese Zeilen trage ich auch in `docs/testkonzept.md` (Person 6) ein.
 

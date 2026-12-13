@@ -1,0 +1,3 @@
+Backup erstellt: backups/alpine_2026-12-09_122822.sql (2918 Bytes)
+total 4,0K
+-rw-rw-r-- 1 tamara-trajkova tamara-trajkova 2,9K Dec  9 12:28 alpine_2026-12-09_122822.sql

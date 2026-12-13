@@ -2,7 +2,7 @@
 
 **Name:** Tamara Trajkova · **Rolle:** Person 5, Datenbank & Persistenz · **Branch:** `feature/db-persistenz`
 
-## 07.12.2026 (Dauer: [x] h)
+## 07.12.2026 
 **Aufgabe:** Arbeitsumgebung (Ubuntu-VM) einrichten.
 
 **Was habe ich gemacht?**
@@ -13,7 +13,7 @@
 
 **Probleme / Lösung:** Die VM bekam per DHCP wechselnde IPs. Lösung: feste IP `192.168.217.100` (NAT-Netz).
 
-## 08.12.2026 (Dauer: [x] h)
+## 08.12.2026 
 **Aufgabe:** GitHub einrichten und Datenbankstruktur vorbereiten.
 
 **Was habe ich gemacht?**
@@ -25,7 +25,7 @@
 
 **Nächster Schritt:** Abstimmung mit Person 6 wegen compose.yaml, PostgreSQL testen.
 
-## 09.12.2026 (Dauer: [x] h)
+## 09.12.2026 
 **Aufgabe:** Datenbank einrichten und testen.
 
 **Was habe ich gemacht?**
@@ -41,7 +41,7 @@
 - Backup-Skript überschrieb immer dieselbe Datei und der Restore scheiterte auf bestehender DB. Lösung: Zeitstempel im Dateinamen und `pg_dump --clean --if-exists`.
 - `git push` wurde abgelehnt («fetch first»). Lösung: `git pull --no-rebase`, Merge, Konfliktmarkierungen in Doku und Journal bereinigt.
 
-## [TT.12.]2026 (Dauer: [x] h)
+## 13.12.2026 
 **Aufgabe:** Pull Request, README und zusätzliche Tests.
 
 **Was habe ich gemacht?**

@@ -1,0 +1,52 @@
+# Vorschlag für Person 6: Block "api" in compose.yaml
+# Abgestimmt mit Person 5 (Tamara): Host db, Port 5432, DB alpine, User api_user,
+# Passwort aus /run/secrets/db_app_password. DB läuft mit postgres:17.12-alpine.
+services:
+  api:
+    build:
+      context: ./api
+      args:
+        APP_VERSION: "1.0.0"
+    image: alpineservice/api:1.0.0
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: alpine
+      DB_USER: api_user                                # NICHT postgres (Least Privilege, Vorgabe Person 5)
+      DB_PASSWORD_FILE: /run/secrets/db_app_password   # Secret von Person 5
+      API_KEY_FILE: /run/secrets/api_key
+      LOG_LEVEL: INFO
+    secrets:
+      - db_app_password
+      - api_key
+    networks:
+      - frontend-net
+      - backend-net
+    # KEIN "ports:", die API ist nur über den Proxy erreichbar
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    restart: unless-stopped
+
+secrets:
+  # db_password und db_app_password sind schon im Snippet von Person 5 definiert
+  # (database/compose-db-snippet.yaml), hier nicht doppelt eintragen. Neu ist nur api_key:
+  api_key:
+    file: ./secrets/api_key.txt      # NICHT ins Git! (secrets/ in .gitignore)
+
+# Begründung der Limits (für Person 7):
+# Flask mit 2 gunicorn-Workern braucht ca. 60-80 MB RAM und im Normalbetrieb unter 10 % CPU.
+# 256 MB / 0.5 CPU geben genug Reserve. Ein Fehler in der API kann so aber nicht den ganzen Host
+# auslasten. Mit "docker stats" überprüfen und die gemessenen Werte in die Monitoring-Doku eintragen.

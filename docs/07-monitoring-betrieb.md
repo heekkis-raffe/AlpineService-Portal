@@ -90,7 +90,14 @@ docker inspect --format '{{json .State.Health}}' <container>         # Verlauf d
 docker inspect --format '{{json .Config.Healthcheck}}' <container>   # der tatsächlich konfigurierte Befehl
 ```
 
-Ergebnis: `TODO` (Textdatei `evidence/monitoring/01-healthchecks.txt`).
+**Eigene Einzeltests (14.12.2026, Person 7, `docker compose` bzw. `docker run`, nicht im Gesamtsystem):**
+
+- `db` (`compose.db-test.yaml` von Person 5): `evidence/monitoring/einzeltest-db-01-health.txt` zeigt `Up 3 minutes (healthy)`, den Status `healthy` und den konfigurierten Check (`pg_isready -U postgres -d alpine`, Intervall 10 s, Timeout 5 s, 5 Versuche). Die Konfiguration entspricht der Tabelle oben.
+- `api` (Image `alpineservice/api:1.0.0`, gebaut aus dem `api/Dockerfile` von Person 4, gestartet mit `--read-only`, `--cap-drop ALL`, `no-new-privileges`): `evidence/monitoring/einzeltest-api-01-health-limits.txt` zeigt `(healthy)` und `Health=healthy`. `GET /health` liefert 200 `{"status":"ok","version":"1.0.0"}`. Ohne Datenbank liefert `GET /ready` 503 `{"error":"Datenbank nicht erreichbar","status":503}`, die API bleibt trotzdem `healthy`. Das bestätigt die Belege von Person 4 mit eigener Messung. Der Container läuft als `appuser`.
+- Im Log (`docker logs`) sieht man den Healthcheck als `GET /health` von `127.0.0.1` mit dem User-Agent `Python-urllib/3.12` im Abstand von etwa 17 s (Intervall 15 s plus Laufzeit).
+- Der `/ready`-Aufruf ohne erreichbare Datenbank dauerte etwa 15 s (Zeitstempel im Log: `/health` um 10:50:19, Fehler um 10:50:34), weil der Name `db` nicht aufgelöst werden konnte. Für Skripte und Tests deshalb `curl --max-time 5` verwenden. Im Gesamtsystem kann die Dauer anders sein (`TODO` im Gesamttest messen).
+
+Gesamtsystem: `TODO` (`docker compose ps` mit allen Services, Nachweis `evidence/monitoring/01-healthchecks.txt`, sobald die `compose.yaml` von Person 6 und das Frontend von Person 3 vorliegen).
 
 ## 5. Log-Quellen
 
@@ -122,13 +129,15 @@ Hinweis zur Anzeige: Bei `docker stats` bedeutet 100 % CPU einen ganzen Kern. Oh
 
 | Service | Leerlauf (CPU / RAM) | unter Last (CPU / RAM) | Limit CPU | Limit RAM | Begründung | Status |
 |---|---|---|---|---|---|---|
-| `db` | 2.86 % / 80.83 MiB (Fremdmessung Person 5, ohne Limit, 1 Messung) | `TODO` | `TODO` | `TODO` | `TODO` | eigene Messung offen |
-| `api` | `TODO` | `TODO` | 0.50 (`deploy.resources.limits`) | 256M | Annahme von Person 4: Flask mit 2 gunicorn-Workern braucht etwa 60–80 MB RAM und im Normalbetrieb unter 10 % CPU. Das Limit gibt Reserve und verhindert, dass ein Fehler in der API den ganzen Host auslastet. `TODO` eigene Messung | Annahme, nicht gemessen |
+| `db` | 0.00 % / 40.07 MiB (eigene Messung, ohne Limit; Fremdmessung Person 5: 2.86 % / 80.83 MiB) | 98.74 % / 84.76 MiB (ohne Limit), 50.84 % / 52.72 MiB (mit Limit) | 0.50 (Vorschlag) | 256M (Vorschlag) | Ohne Limit nutzte die Testlast (`SELECT count(*) FROM generate_series(1,100000000)`, belegt einen ganzen Kern) bis zu 84.76 MiB RAM. 256M ist rund das Dreifache, mit Limit blieb der Wert bei 52.72 MiB und `OOMKilled=false`. 0.50 CPU begrenzt die Last auf einen halben Kern (gemessen 50.84 %). Der Service blieb funktionsfähig. Abstimmung mit Person 6 steht aus | eigene Messung (Einzeltest), Gesamtsystem offen |
+| `api` | 0.02 % / 54.6 MiB (eigene Messung, mit Limit 0.5 CPU / 256M, 3 PIDs, nach etwa 1.5 Minuten) | `TODO` (Lastmessung im Gesamtsystem) | 0.50 (`deploy.resources.limits`) | 256M | Annahme von Person 4: Flask mit 2 gunicorn-Workern braucht etwa 60–80 MB RAM und im Normalbetrieb unter 10 % CPU. Der Leerlaufwert von 54.6 MiB liegt in dieser Grössenordnung. Das Limit gibt Reserve und verhindert, dass ein Fehler in der API den ganzen Host auslastet. Gesetzt wurde es im Einzeltest mit `--memory 256m --cpus 0.5`, es entspricht der Angabe von Person 4. `OOMKilled=false`, `Exit=0` | Leerlauf gemessen, Last offen |
 | `frontend` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | offen |
 
 Das API-Image `alpineservice/api:1.0.0` belegt 207 MB Speicherplatz (Inhalt 50.7 MB, `docker image ls`, Quelle: `evidence/api/S-API-01-unhealthy.png`, Person 4). Das ist Festplattenspeicher, nicht Arbeitsspeicher im Betrieb.
 
-Die Messung von Person 5 ist ein Einzelwert und dient nur als Vergleich. Massgebend sind die eigenen Messungen im Gesamtsystem (Nachweis `evidence/monitoring/02-stats-leerlauf.txt`, `03-stats-last.txt`, `04-stats-nach-limit.txt`).
+**Nachweise der eigenen Einzelmessungen (14.12.2026):** `evidence/monitoring/einzeltest-db-02-stats-leerlauf.txt`, `einzeltest-db-03-stats-last.txt`, `einzeltest-db-04-limits.txt` (`Memory=268435456 NanoCpus=500000000 OOMKilled=false Exit=0`), `einzeltest-db-06-stats-last-limit.txt` und für die API `einzeltest-api-01-health-limits.txt`.
+
+**Einschränkungen:** Die Werte stammen aus Einzeltests auf der VM von Person 7 (Ubuntu 22.04.5, 3.778 GiB RAM), nicht aus dem Gesamtsystem. Die DB-Limits wurden über eine Override-Datei ausserhalb des Repos gesetzt (nur zum Test, die Datei gehört nicht ins Repo). Die DB wurde mit `compose.db-test.yaml` (`postgres:17.12-alpine`) getestet. Die Messung von Person 5 ist ein Einzelwert und dient nur als Vergleich. Massgebend sind am Schluss die Messungen im Gesamtsystem (`evidence/monitoring/02-stats-leerlauf.txt`, `03-stats-last.txt`, `04-stats-nach-limit.txt`).
 
 ## 7. Betriebsanleitung
 
@@ -195,7 +204,9 @@ Funktionsweise (Skripte von Person 5, gelesen): Beide Skripte führen `docker co
 
 **Achtung beim Restore:** Das Backup enthält `DROP TABLE` und `CREATE TABLE` (wegen `--clean --if-exists`). Ein Restore ersetzt die aktuellen Tabellen durch den Stand der Sicherung. Daten, die nach dem Backup geschrieben wurden, gehen verloren. Vor einem Restore auf einem System mit wichtigen Daten deshalb zuerst ein neues Backup erstellen. Belege von Person 5 (09.12.2026): `evidence/datenbank/06-backup.txt` (Datei `alpine_2026-12-09_122822.sql`, 2918 Bytes) und `evidence/datenbank/08-restore.txt` (Ausgabe endet mit «Restore abgeschlossen aus: backups/alpine_2026-12-09_122822.sql»).
 
-Der Ordner `backups/` ist in `.gitignore`. Nachweis: `evidence/monitoring/05-backup-restore.txt` (Person 5 liefert die eigenen Nachweise unter `evidence/datenbank/`).
+Der Ordner `backups/` ist in `.gitignore`.
+
+**Eigener Test (14.12.2026, Einzeltest mit `compose.db-test.yaml`):** `evidence/monitoring/einzeltest-db-05-backup-restore.txt`. Ablauf: Backup `alpine_2026-12-14_112948.sql` (2902 Bytes) erstellt, danach alle Zeilen in `items` gelöscht (`DELETE 3`, Anzahl 0). Der Restore meldete «Restore abgeschlossen aus: backups/alpine_2026-12-14_112948.sql», danach waren wieder 3 Zeilen vorhanden, auch die selbst eingefügte Zeile `esma-test`. Damit sind Backup und Restore für Kriterium 7 (Wiederherstellung) von Person 7 selbst nachgewiesen. Gesamtsystem: `TODO` (`evidence/monitoring/05-backup-restore.txt`).
 
 ### 7.6 Kontrollierter Abbau
 
@@ -229,6 +240,7 @@ Quelle: `02-netzwerk-sicherheit.md` (Person 2). Die Werte gelten, bis die fertig
 | Alle Container (auch gestoppte) | `docker ps -a` |
 | Ressourcen einmalig | `docker stats --no-stream` |
 | Logs eines Services | `docker compose logs --tail 50 <service>` |
+| Logs eines einzelnen Containers (ohne Compose, z. B. Einzeltest mit `docker run`) | `docker logs <container>` |
 | Logs live | `docker compose logs -f` |
 | Health-Status | `docker inspect --format '{{.State.Health.Status}}' <container>` |
 | Health-Verlauf | `docker inspect --format '{{json .State.Health}}' <container>` |
@@ -252,6 +264,20 @@ Die Nachweise werden wie bei Person 5 (`evidence/datenbank/*.txt`) als Textdatei
 ```
 
 Bei Bedarf kommt zusätzlich ein Screenshot dazu.
+
+**Bereits vorhanden (Einzeltests vom 14.12.2026, Person 7):**
+
+| Datei | Inhalt |
+|---|---|
+| `evidence/monitoring/einzeltest-db-01-health.txt` | DB `healthy`, Healthcheck-Konfiguration |
+| `evidence/monitoring/einzeltest-db-02-stats-leerlauf.txt` | DB im Leerlauf: 0.00 % CPU, 40.07 MiB |
+| `evidence/monitoring/einzeltest-db-03-stats-last.txt` | DB unter Last ohne Limit: 98.74 % CPU, 84.76 MiB |
+| `evidence/monitoring/einzeltest-db-04-limits.txt` | DB mit Limit 0.5 CPU / 256M, `OOMKilled=false` |
+| `evidence/monitoring/einzeltest-db-05-backup-restore.txt` | Backup, Daten gelöscht, Restore, Kontrolle |
+| `evidence/monitoring/einzeltest-db-06-stats-last-limit.txt` | DB unter Last mit Limit: 50.84 % CPU, 52.72 MiB |
+| `evidence/monitoring/einzeltest-api-01-health-limits.txt` | API: `(healthy)`, `/health` 200, `/ready` 503 ohne DB, Limits, `appuser`, Log |
+
+**Noch offen (Gesamtsystem, sobald `compose.yaml` von Person 6 und Frontend von Person 3 vorliegen):**
 
 | Datei | Inhalt |
 |---|---|
@@ -289,4 +315,6 @@ Bei Bedarf kommt zusätzlich ein Screenshot dazu.
 | 9 | Das Sicherheitstestprotokoll T1–T11 in `02-netzwerk-sicherheit.md` hat noch keine Ergebnisse (Status ☐, «Durchführung am ___.12.2026»). Überschneidungen mit den Prüfungen von Person 7 (Ports, Non-Root, read-only) im Gesamttest abstimmen, damit die Nachweise nicht doppelt entstehen. | Person 2 |
 | 10 | Der Dockerfile-Auszug in `02-netzwerk-sicherheit.md` (4.6) zeigt `CMD` ohne `--access-logfile -` und ohne `HEALTHCHECK`. Massgebend ist `api/Dockerfile` von Person 4. | Person 2, 4 |
 | 11 | Testumgebung: Das physische Schema beschreibt die VM von Person 5 (Ubuntu 26.04.1, IP 192.168.217.100). Die eigene VM von Person 7 hat Ubuntu 22.04.5 mit gleicher Docker- und Compose-Version. Bei Messungen die Umgebung angeben. | Person 1, 2 |
-| 12 | Verhalten der API bei fehlendem oder falschem Secret (startet sie, wie lautet die Logmeldung?) und eine eigene `docker stats`-Messung der API. | Person 4 |
+| 12 | Verhalten der API bei fehlendem oder falschem Secret: Der Einzeltest ohne `api_key` zeigt beim Start die Warnung «Kein API_KEY gesetzt: schreibende Endpunkte sind NICHT geschützt» (zweimal, je Worker). Offen: Verhalten bei falschem DB-Passwort. Im Gesamttest muss das Secret `api_key` gesetzt sein, sonst sind schreibende Endpunkte ungeschützt. | Person 4, 6 |
+| 13 | Die zentrale `compose.yaml` im Branch `main` (Commit `96b01f5` «Add central Docker Compose file», Autor `kurkirman`, 14.12.2026, vermutlich Person 6) enthält zurzeit nur den Service `db` (inhaltlich wie `compose.db-test.yaml`), also noch weder `api` noch `frontend`, keine Ports, keine Limits und kein `internal` für `backend-net`. Sie liegt nicht in `dev`. Die vollständige Datei steht aus (Gesamttest erst danach). | Person 6 |
+| 14 | `/ready` brauchte im Einzeltest ohne auflösbaren DB-Namen etwa 15 s bis zur Antwort 503 (siehe Abschnitt 4). Prüfen, ob die Dauer im Gesamtsystem kürzer ist, und ob ein kürzerer `connect_timeout` sinnvoll ist. | Person 4 |

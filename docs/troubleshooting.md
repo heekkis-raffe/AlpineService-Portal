@@ -66,6 +66,10 @@ Hinweis: Container heissen `<Projektname>-<Service>-<Nr>` (z. B. `alpineservice-
 | Nach dem Restore fehlen neuere Daten | Der Restore ersetzt die Tabellen durch den Stand der Sicherung (`--clean --if-exists`, Ausgabe zeigt `DROP TABLE`, `CREATE TABLE`). Das ist kein Fehler. | Datum und Uhrzeit im Dateinamen unter `backups/` (`ls -l backups/`) | vor einem Restore ein aktuelles Backup erstellen und die passende Sicherung wählen | Person 5, Beleg `evidence/datenbank/08-restore.txt` | ☐ |
 | Platte voll, Docker meldet Speicherfehler | Logs, Images oder Volumes belegen den Speicher | `df -h`, `docker system df` | nicht benötigte Images und Container entfernen (`docker system prune`, vorsichtig, Volumes bleiben ohne `--volumes`) | abgeleitet | ☐ |
 
+**Hinweis zu `/ready`:** Ohne erreichbare Datenbank kann die Antwort 503 mehrere Sekunden dauern (im Einzeltest etwa 15 s, Log: `could not translate host name "db"`). Bei `curl` deshalb `--max-time 5` verwenden und nicht von einem Hänger auf einen Fehler der API schliessen. Beleg: `evidence/monitoring/einzeltest-api-01-health-limits.txt`.
+
+**Bereits nachgestellt (Einzeltest 14.12.2026):** API ohne Datenbank (`/health` 200, `/ready` 503, Status `healthy`) und DB-Datenverlust mit Restore (`evidence/monitoring/einzeltest-db-05-backup-restore.txt`). Die übrigen Fälle sind noch nicht nachgestellt.
+
 ## 6. Nachweis
 
 Wenn ein Fall im System nachgestellt wird, Befehl und Ausgabe als Screenshot in `evidence/fehlersuche/` ablegen und in der Spalte **Getestet** ankreuzen.

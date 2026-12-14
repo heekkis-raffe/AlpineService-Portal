@@ -123,4 +123,4 @@ Wenn Daten gelöscht oder beschädigt wurden (Kriterium 7, Wiederherstellung). Q
 | 5. Daten prüfen | `docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT * FROM items;"'` | die erwarteten Datensätze |
 | 6. Retest | Abschnitt 4 (R1–R9) | alles bestanden |
 
-Vorbild für die Nachweise (Person 5, 09.12.2026): `evidence/datenbank/07-daten-geloescht.txt` (Daten weg), `08-restore.txt` (Restore), `09-restore-nachweis.txt` (Daten wieder da). `TODO`: eigenen Ablauf im Gesamtsystem durchführen und unter `evidence/fehlersuche/` ablegen.
+Vorbild für die Nachweise (Person 5, 09.12.2026): `evidence/datenbank/07-daten-geloescht.txt` (Daten weg), `08-restore.txt` (Restore), `09-restore-nachweis.txt` (Daten wieder da). Eigener Einzeltest (14.12.2026, `compose.db-test.yaml`): `evidence/monitoring/einzeltest-db-05-backup-restore.txt` (Backup, `DELETE 3`, Restore, 3 Zeilen wieder da). `TODO`: Ablauf im Gesamtsystem durchführen und unter `evidence/fehlersuche/` ablegen.

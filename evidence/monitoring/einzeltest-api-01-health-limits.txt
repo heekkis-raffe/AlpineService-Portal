@@ -1,0 +1,49 @@
+Mo 14 Dez 2026 11:50:19 CET
+CONTAINER ID   IMAGE                     COMMAND                  CREATED              STATUS                        PORTS                                         NAMES
+3b69c830bfc8   alpineservice/api:1.0.0   "gunicorn --bind 0.0…"   About a minute ago   Up About a minute (healthy)   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp   okubay-test-api
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    34  100    34    0     0   4259      0 --:--:-- --:--:-- --:--:--  5666
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Mon, 14 Dec 2026 10:50:19 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 34
+X-Content-Type-Options: nosniff
+Cache-Control: no-store
+
+{"status":"ok","version":"1.0.0"}
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:07 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:08 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:09 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:10 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:11 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:12 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:13 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:14 --:--:--     0100    52  100    52    0     0      3      0  0:00:17  0:00:15  0:00:02    10100    52  100    52    0     0      3      0  0:00:17  0:00:15  0:00:02    13
+HTTP/1.1 503 SERVICE UNAVAILABLE
+Server: gunicorn
+Date: Mon, 14 Dec 2026 10:50:34 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 52
+X-Content-Type-Options: nosniff
+Cache-Control: no-store
+
+{"error":"Datenbank nicht erreichbar","status":503}
+Health=healthy OOMKilled=false Exit=0 Memory=268435456 NanoCpus=500000000
+appuser
+CONTAINER ID   NAME              CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O   PIDS
+3b69c830bfc8   okubay-test-api   0.02%     54.6MiB / 256MiB    21.33%    4.69kB / 1.95kB   0B / 0B     3
+[2026-12-14 10:48:59 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-14 10:48:59 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+[2026-12-14 10:48:59 +0000] [1] [INFO] Using worker: sync
+[2026-12-14 10:48:59 +0000] [7] [INFO] Booting worker with pid: 7
+[2026-12-14 10:48:59 +0000] [8] [INFO] Booting worker with pid: 8
+2026-12-14 10:49:01,588 WARNING Kein API_KEY gesetzt: schreibende Endpunkte sind NICHT geschützt
+2026-12-14 10:49:01,687 WARNING Kein API_KEY gesetzt: schreibende Endpunkte sind NICHT geschützt
+127.0.0.1 - - [14/Dec/2026:10:49:04 +0000] "GET /health HTTP/1.1" 200 34 "-" "Python-urllib/3.12"
+127.0.0.1 - - [14/Dec/2026:10:49:20 +0000] "GET /health HTTP/1.1" 200 34 "-" "Python-urllib/3.12"
+127.0.0.1 - - [14/Dec/2026:10:49:37 +0000] "GET /health HTTP/1.1" 200 34 "-" "Python-urllib/3.12"
+127.0.0.1 - - [14/Dec/2026:10:49:54 +0000] "GET /health HTTP/1.1" 200 34 "-" "Python-urllib/3.12"
+127.0.0.1 - - [14/Dec/2026:10:50:11 +0000] "GET /health HTTP/1.1" 200 34 "-" "Python-urllib/3.12"
+172.17.0.1 - - [14/Dec/2026:10:50:19 +0000] "GET /health HTTP/1.1" 200 34 "-" "curl/7.81.0"
+127.0.0.1 - - [14/Dec/2026:10:50:28 +0000] "GET /health HTTP/1.1" 200 34 "-" "Python-urllib/3.12"
+2026-12-14 10:50:34,518 ERROR Datenbank nicht erreichbar: could not translate host name "db" to address: Name or service not known
+172.17.0.1 - - [14/Dec/2026:10:50:34 +0000] "GET /ready HTTP/1.1" 503 52 "-" "curl/7.81.0"

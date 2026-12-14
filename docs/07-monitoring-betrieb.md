@@ -6,7 +6,6 @@
 **Kriterien:** 6 – Administration, Monitoring und Ressourcen (15 P), 7 – Fehlersuche und Wiederherstellung (10 P)
 **Stand:** Entwurf vom 13.12.2026. Mit `TODO` markierte Werte werden nach dem Gesamttest ergänzt.
 
-> Legende: Angaben mit Quelle sind aus der Teamdokumentation übernommen. `TODO` = noch offen oder muss gemessen werden. Nichts in diesem Dokument gilt als Testergebnis, bis ein Nachweis in `evidence/monitoring/` liegt.
 
 ---
 

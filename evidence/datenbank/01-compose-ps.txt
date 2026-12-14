@@ -1,0 +1,2 @@
+NAME                        IMAGE                COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+alpineservice-portal-db-1   postgres:17-alpine   "docker-entrypoint.s…"   db        3 minutes ago   Up 3 minutes (healthy)   5432/tcp

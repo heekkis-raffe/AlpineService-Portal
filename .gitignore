@@ -1,8 +1,18 @@
+# Konfiguration und Secrets
 .env
 .env.*
 !.env.example
+secrets/
+
+# Backups der Datenbank
+backups/
+*.sql.gz
+
+# Python
 __pycache__/
 *.pyc
+
+# Sonstiges
 node_modules/
 .DS_Store
 secrets/

@@ -1,0 +1,6 @@
+DELETE 3
+ count 
+-------
+     0
+(1 row)
+

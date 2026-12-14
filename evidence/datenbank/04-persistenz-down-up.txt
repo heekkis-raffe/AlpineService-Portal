@@ -1,0 +1,7 @@
+ id |      name       
+----+-----------------
+  1 | Beispiel 1
+  2 | Beispiel 2
+  3 | persistenz-test
+(3 rows)
+

@@ -1,0 +1,22 @@
+--- Host: Port 5432 offen?
+5432 am Host nicht offen
+--- Prozesse im Container
+SERVICE  #   UID  PID   PPID  C   STIME  TTY  TIME      CMD
+db       1   70   7081  7058  0   12:26  ?    00:00:00  postgres
+db       1   70   7136  7081  0   12:26  ?    00:00:00  postgres: checkpointer
+db       1   70   7137  7081  0   12:26  ?    00:00:00  postgres: background writer
+db       1   70   7139  7081  0   12:26  ?    00:00:00  postgres: walwriter
+db       1   70   7140  7081  0   12:26  ?    00:00:00  postgres: autovacuum launcher
+db       1   70   7141  7081  0   12:26  ?    00:00:00  postgres: logical replication launcher
+--- api_user: SELECT (erlaubt)
+ count 
+-------
+     3
+(1 row)
+
+--- api_user: DROP TABLE (muss scheitern)
+ERROR:  must be owner of table items
+--- api_user: CREATE TABLE (muss scheitern)
+ERROR:  permission denied for schema public
+LINE 1: CREATE TABLE x(id int);
+                     ^

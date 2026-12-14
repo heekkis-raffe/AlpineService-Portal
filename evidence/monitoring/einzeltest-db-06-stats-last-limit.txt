@@ -1,0 +1,4 @@
+Mo 14 Dez 2026 11:42:29 CET
+CONTAINER ID   NAME               CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O        PIDS
+f36f28d5b979   tamara-test-db-1   50.84%    52.72MiB / 256MiB   20.59%    3.5kB / 126B   4.96MB / 317MB   8
+OOMKilled=false Exit=0

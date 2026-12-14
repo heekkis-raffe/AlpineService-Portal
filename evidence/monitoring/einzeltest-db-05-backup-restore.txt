@@ -1,0 +1,58 @@
+Mo 14 Dez 2026 11:29:48 CET
+Backup erstellt: backups/alpine_2026-12-14_112948.sql (2902 Bytes)
+total 4
+-rw-rw-r-- 1 esma esma 2902 Dez 14 11:29 alpine_2026-12-14_112948.sql
+--- Daten geloescht ---
+DELETE 3
+ count 
+-------
+     0
+(1 row)
+
+--- Restore ---
+SET
+SET
+SET
+SET
+SET
+SET
+ set_config 
+------------
+ 
+(1 row)
+
+SET
+SET
+SET
+SET
+ALTER TABLE
+ALTER TABLE
+DROP SEQUENCE
+DROP TABLE
+SET
+SET
+CREATE TABLE
+ALTER TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+ALTER SEQUENCE
+ALTER TABLE
+COPY 3
+ setval 
+--------
+      3
+(1 row)
+
+ALTER TABLE
+GRANT
+GRANT
+GRANT
+Restore abgeschlossen aus: backups/alpine_2026-12-14_112948.sql
+--- Kontrolle nach Restore ---
+ id |    name    |      description      |          created_at           
+----+------------+-----------------------+-------------------------------
+  1 | Beispiel 1 | Erster Testdatensatz  | 2026-12-14 10:19:57.791855+00
+  2 | Beispiel 2 | Zweiter Testdatensatz | 2026-12-14 10:19:57.791855+00
+  3 | esma-test  |                       | 2026-12-14 10:27:55.672306+00
+(3 rows)
+

@@ -43,7 +43,14 @@ Wird ergänzt.
 Wird ergänzt.
 
 ## Projektdokumentation
+ HEAD
 - Teamorganisation: `docs/teamorganisation.md`
 - Teamjournal: `docs/teamjournal.md`
 - Individuelle Journale: `docs/journal/`
 - Nachweise: `evidence/`
+
+- Teamorganisation: [docs/teamorganisation.md](docs/teamorganisation.md)
+- Teamjournal: [docs/teamjournal.md](docs/teamjournal.md)
+- Individuelle Journale: `1-7` [docs/journal/](docs/journal/)
+- Nachweise: [evidence/](evidence/)
+origin/dev

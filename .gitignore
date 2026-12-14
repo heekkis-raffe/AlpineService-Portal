@@ -1,2 +1,18 @@
+HEAD
 secrets/
 backups/
+
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+
+secrets/
+
+# Backups der Datenbank
+backups/
+*.sql.gz
+origin/dev

@@ -1,0 +1,8 @@
+Di 15 Dez 2026 11:00:08 CET
+--- docker port (leer = keine Host-Ports)
+--- ss: lauscht der Host auf Port 5432?
+kein Listener auf 5432
+--- Verbindungsversuch vom Host auf 127.0.0.1:5432
+bash: connect: Connection refused
+bash: line 1: /dev/tcp/127.0.0.1/5432: Connection refused
+GESCHLOSSEN

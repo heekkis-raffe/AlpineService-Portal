@@ -1,0 +1,35 @@
+Di 15 Dez 2026 10:57:37 CET
+RestartPolicy=unless-stopped
+--- Container hart beenden (SIGKILL)
+tamara-test-db-1
+CONTAINER ID   IMAGE                   COMMAND                  CREATED         STATUS                       PORTS     NAMES
+dfdfda4e9132   postgres:17.12-alpine   "docker-entrypoint.s…"   7 minutes ago   Exited (137) 3 seconds ago             tamara-test-db-1
+--- nach 20 Sekunden
+Status=exited RestartCount=0 Health=unhealthy
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+db-1  | 2026-12-15 09:53:38.798 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-15 09:53:38.803 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-15 09:53:38.817 UTC [15] LOG:  database system was shut down at 2026-12-15 09:53:36 UTC
+db-1  | 2026-12-15 09:53:38.858 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-15 09:56:45.516 UTC [152] FATAL:  password authentication failed for user "api_user"
+db-1  | 2026-12-15 09:56:45.516 UTC [152] DETAIL:  Connection matched file "/var/lib/postgresql/data/pg_hba.conf" line 128: "host all all all scram-sha-256"
+Di 15 Dez 2026 10:58:48 CET
+=== Teil 2: Absturz von innen
+ Container tamara-test-db-1  Starting
+ Container tamara-test-db-1  Started
+ Container tamara-test-db-1  Waiting
+ Container tamara-test-db-1  Healthy
+Status=running RestartCount=0
+--- PostgreSQL hart abbrechen (pg_ctl stop -m immediate)
+waiting for server to shut down....--- nach 25 Sekunden
+Status=running RestartCount=1 Exit=0
+NAME               IMAGE                   COMMAND                  SERVICE   CREATED         STATUS                    PORTS
+tamara-test-db-1   postgres:17.12-alpine   "docker-entrypoint.s…"   db        9 minutes ago   Up 25 seconds (healthy)   5432/tcp
+db-1  | 2026-12-15 09:59:00.860 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-15 09:59:00.869 UTC [16] LOG:  database system was interrupted; last known up at 2026-12-15 09:58:49 UTC
+db-1  | 2026-12-15 09:59:00.911 UTC [16] LOG:  database system was not properly shut down; automatic recovery in progress
+db-1  | 2026-12-15 09:59:00.916 UTC [16] LOG:  invalid record length at 0/19B61F0: expected at least 24, got 0
+db-1  | 2026-12-15 09:59:00.916 UTC [16] LOG:  redo is not required
+db-1  | 2026-12-15 09:59:00.924 UTC [14] LOG:  checkpoint starting: end-of-recovery immediate wait
+db-1  | 2026-12-15 09:59:00.945 UTC [14] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.005 s, total=0.025 s; sync files=2, longest=0.003 s, average=0.003 s; distance=0 kB, estimate=0 kB; lsn=0/19B61F0, redo lsn=0/19B61F0
+db-1  | 2026-12-15 09:59:00.959 UTC [1] LOG:  database system is ready to accept connections

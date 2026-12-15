@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\milli\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\milli\OneDrive\Documents\person4-api
+collecting ... collected 16 items
+
+tests/test_api.py::test_health_immer_200 PASSED                          [  6%]
+tests/test_api.py::test_post_ohne_key_401 PASSED                         [ 12%]
+tests/test_api.py::test_post_falscher_key_401 PASSED                     [ 18%]
+tests/test_api.py::test_delete_ohne_key_401 PASSED                       [ 25%]
+tests/test_api.py::test_post_ungueltig_400[body0] PASSED                 [ 31%]
+tests/test_api.py::test_post_ungueltig_400[body1] PASSED                 [ 37%]
+tests/test_api.py::test_post_ungueltig_400[body2] PASSED                 [ 43%]
+tests/test_api.py::test_post_ungueltig_400[body3] PASSED                 [ 50%]
+tests/test_api.py::test_post_ungueltig_400[body4] PASSED                 [ 56%]
+tests/test_api.py::test_post_kein_json_400 PASSED                        [ 62%]
+tests/test_api.py::test_put_leer_400 PASSED                              [ 68%]
+tests/test_api.py::test_zu_gross_413 PASSED                              [ 75%]
+tests/test_api.py::test_unbekannter_pfad_404 PASSED                      [ 81%]
+tests/test_api.py::test_sicherheitsheader PASSED                         [ 87%]
+tests/test_api.py::test_db_ausfall_503 PASSED                            [ 93%]
+tests/test_api.py::test_crud_ablauf SKIPPED (TEST_WITH_DB=1 nicht ge...) [100%]
+
+======================== 15 passed, 1 skipped in 0.43s ========================

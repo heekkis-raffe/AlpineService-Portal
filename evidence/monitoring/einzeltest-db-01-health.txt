@@ -1,0 +1,5 @@
+Mo 14 Dez 2026 11:23:40 CET
+NAME               IMAGE                   COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+tamara-test-db-1   postgres:17.12-alpine   "docker-entrypoint.s…"   db        3 minutes ago   Up 3 minutes (healthy)   5432/tcp
+healthy
+{"Test":["CMD-SHELL","pg_isready -U postgres -d alpine"],"Interval":10000000000,"Timeout":5000000000,"Retries":5}

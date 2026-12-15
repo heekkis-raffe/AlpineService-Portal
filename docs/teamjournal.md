@@ -27,7 +27,7 @@
 
 ## Probleme und Lösungen
 
-| Problem | Lösung / aktueller Stand |
+| Problem | Lösung/aktueller Stand |
 |---|---|
 | Unterschiedliche Netzwerknamen | Einheitliche Schreibweise mit Bindestrichen festgelegt. |
 | Datenbankbenutzer fehlte | Benutzer `api_user` im Initialisierungsskript erstellt. |

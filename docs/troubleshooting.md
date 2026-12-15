@@ -4,7 +4,6 @@
 **Rolle:** Person 7 – Monitoring, Betrieb & Fehlersuche
 **Zweck:** Wiederverwendbare Anleitung für typische Fehler (Kriterium 7). Die Methode zur Analyse einer konkreten Störung steht in `docs/stoerungsprotokoll.md`.
 
-> Spalte **Quelle**: «Person 4/5/2» = aus deren Dokumentation übernommen. «abgeleitet» = aus der Konfiguration abgeleitet, noch nicht im Gesamtsystem geprüft. Spalte **Getestet**: erst ankreuzen, wenn der Fall im laufenden System nachgestellt wurde.
 
 ---
 

@@ -4,7 +4,6 @@
 **Rolle:** Person 7 ist für Monitoring, Betrieb, Fehlersuche und die Dokumentation der Containerumgebung verantwortlich.
 **Kriterium:** 7 – Fehlersuche und Wiederherstellung (10 P)
 
-
 ---
 
 ## 1. Vorgehen
@@ -21,7 +20,7 @@ Die Analyse folgt dem Datenfluss, Schicht für Schicht:
 6. **Korrektur durchführen:** Nur eine Änderung auf einmal und dokumentieren.
 7. **Retest:** Vollständiger Test nach Abschnitt 4, nicht nur der eine Fehler.
 
-Rollen:Person 7 koordiniert die Fehlersuche, dokumentiert die Ergebnisse und führt das Störungsprotokoll. Die jeweils zuständige Person unterstützt bei der Analyse ihres Bereichs (Person 3 Frontend, Person 4 API, Person 5 Datenbank, Person 6 Compose und Deployment, Person 2 Netzwerk und Sicherheit). Die Erkenntnisse werden zusammengeführt und in den Betriebs- und Fehlerdokumentationen festgehalten.
+Rollen: Person 7 koordiniert die Fehlersuche, dokumentiert die Ergebnisse und führt das Störungsprotokoll. Die jeweils zuständige Person unterstützt bei der Analyse ihres Bereichs (Person 3 Frontend, Person 4 API, Person 5 Datenbank, Person 6 Compose und Deployment, Person 2 Netzwerk und Sicherheit). Die Erkenntnisse werden zusammengeführt und in den Betriebs- und Fehlerdokumentationen festgehalten.
 
 ## 2. Checkliste Erstdiagnose
 
@@ -72,24 +71,24 @@ Pro Befehl: Ausgabe als Screenshot oder Text nach `evidence/fehlersuche/` speich
 | Feld | Inhalt |
 |---|---|
 | Störungs-ID | S-01 |
-| Datum / Uhrzeit Beginn | `TODO` |
-| Symptom | `TODO` (genau beschreiben, Screenshot: `evidence/fehlersuche/S01-01-symptom.png`) |
-| Betroffene Services | `TODO` |
-| Hypothesen | `TODO` (H1, H2, H3 …, pro Hypothese eine Zeile) |
-| Prüfschritte | `TODO` (Befehl, Ergebnis, ob Hypothese bestätigt oder widerlegt) |
-| Ursache | `TODO` |
-| Korrekturmassnahme | `TODO` |
-| Retest-Ergebnis | `TODO` (R1–R9, Screenshot: `evidence/fehlersuche/S01-05-retest.png`) |
-| Uhrzeit Ende / Dauer | `TODO` |
-| Beteiligte | `TODO` |
-| Lehren für die Troubleshooting-Anleitung | `TODO` (Eintrag in `docs/troubleshooting.md` ergänzen) |
+| Datum / Uhrzeit Beginn | (auszufüllen bei der Störung) |
+| Symptom | (auszufüllen bei der Störung: genau beschreiben, Screenshot: `evidence/fehlersuche/S01-01-symptom.png`) |
+| Betroffene Services | (auszufüllen bei der Störung) |
+| Hypothesen | (auszufüllen bei der Störung: H1, H2, H3 …, pro Hypothese eine Zeile) |
+| Prüfschritte | (auszufüllen bei der Störung: Befehl, Ergebnis, ob Hypothese bestätigt oder widerlegt) |
+| Ursache | (auszufüllen bei der Störung) |
+| Korrekturmassnahme | (auszufüllen bei der Störung) |
+| Retest-Ergebnis | (auszufüllen bei der Störung: R1–R9, Screenshot: `evidence/fehlersuche/S01-05-retest.png`) |
+| Uhrzeit Ende / Dauer | (auszufüllen bei der Störung) |
+| Beteiligte | (auszufüllen bei der Störung) |
+| Lehren für die Troubleshooting-Anleitung | (auszufüllen bei der Störung: Eintrag in `docs/troubleshooting.md` ergänzen) |
 
 **Tabelle Hypothesen und Prüfschritte (pro Störung ausfüllen):**
 
 | Nr | Hypothese | Prüfbefehl | Erwartung bei Zutreffen | Ergebnis | Status |
 |---|---|---|---|---|---|
-| H1 | `TODO` | `TODO` | `TODO` | `TODO` | bestätigt / widerlegt |
-| H2 | `TODO` | `TODO` | `TODO` | `TODO` | bestätigt / widerlegt |
+| H1 | – | – | – | – | bestätigt / widerlegt |
+| H2 | – | – | – | – | bestätigt / widerlegt |
 
 ## 6. Bereits aufgetretene Störung (Beispiel aus dem Projekt)
 
@@ -105,7 +104,7 @@ Quelle: `docs/04-api.md` (Person 4). Diese Störung wurde beim Einzeltest der AP
 | Retest | Image neu gebaut, `docker ps` zeigt `(healthy)`, `/ready` ohne DB → 503, pytest grün |
 | Belege | Symptom: `evidence/api/S-API-01-unhealthy.png`. Retest: `evidence/api/A10-healthcheck-healthy.png` und `evidence/api/A9-db-ausfall.png` (alle Person 4) |
 
-Hinweis zur Beweislage: Der Screenshot `S-API-01-unhealthy.png` belegt nur das Symptom (`unhealthy` nach etwa einer Minute, `whoami` = `appuser`). Die Ursache stammt aus `04-api.md`. `TODO`: Ursache und die `docker inspect`-Ausgabe mit den Timeouts bei Person 4 bestätigen lassen.
+Hinweis zur Beweislage: Der Screenshot `S-API-01-unhealthy.png` belegt nur das Symptom (`unhealthy` nach etwa einer Minute, `whoami` = `appuser`). Die Ursache stammt aus `04-api.md`. Die Ursache und die `docker inspect`-Ausgabe mit den Timeouts wurden von Person 4 nicht bestätigt.
 
 Zusammenhang: Seit dieser Änderung bleibt die API bei einem DB-Ausfall `healthy` und antwortet auf `/api/items` mit 503. Das ist gewollt. Wer bei einem DB-Ausfall nach einem `unhealthy`-Zeichen der API sucht, findet es nicht, und der Hinweis liegt in `/ready` und im Log.
 
@@ -122,4 +121,4 @@ Wenn Daten gelöscht oder beschädigt wurden (Kriterium 7, Wiederherstellung). Q
 | 5. Daten prüfen | `docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT * FROM items;"'` | die erwarteten Datensätze |
 | 6. Retest | Abschnitt 4 (R1–R9) | alles bestanden |
 
-Vorbild für die Nachweise (Person 5, 09.12.2026): `evidence/datenbank/07-daten-geloescht.txt` (Daten weg), `08-restore.txt` (Restore), `09-restore-nachweis.txt` (Daten wieder da). Eigener Einzeltest (14.12.2026, `compose.db-test.yaml`): `evidence/monitoring/einzeltest-db-05-backup-restore.txt` (Backup, `DELETE 3`, Restore, 3 Zeilen wieder da). `TODO`: Ablauf im Gesamtsystem durchführen und unter `evidence/fehlersuche/` ablegen.
+Vorbild für die Nachweise (Person 5, 09.12.2026): `evidence/datenbank/07-daten-geloescht.txt` (Daten weg), `08-restore.txt` (Restore), `09-restore-nachweis.txt` (Daten wieder da). Eigener Einzeltest (14.12.2026, `compose.db-test.yaml`): `evidence/monitoring/einzeltest-db-05-backup-restore.txt` (Backup, `DELETE 3`, Restore, 3 Zeilen wieder da). Der Ablauf im Gesamtsystem wurde nicht durchgeführt (kein Gesamtsystem).

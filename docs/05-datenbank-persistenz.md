@@ -28,6 +28,7 @@ Die API verwendet folgende Tabelle:
 
 ## Zugangsdaten (Docker Secrets)
 - Passwörter liegen in `secrets/db_password.txt` (postgres) und `secrets/db_app_password.txt` (api_user).
+- Die Secret-Dateien benutzen `chmod 644`, weil der Container-Benutzer `postgres` muss sie lesen können und der Ordner `secrets/` liegt nicht im Repo.
 - Der Ordner `secrets/` ist in `.gitignore` und kommt nie ins Repository.
 - Im Container sind sie unter `/run/secrets/...` verfügbar. Es stehen keine Passwörter in SQL-Dateien oder Skripten.
 - Anlegen: `printf 'MeinPasswort' > secrets/db_password.txt` (analog für `db_app_password.txt`), danach `chmod 644 secrets/*.txt`.

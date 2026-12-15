@@ -13,10 +13,33 @@ Ziel dieses Projekts ist die Entwicklung und Bereitstellung eines containerisier
 Die Rollen, Verantwortlichkeiten und Projektplanung sind in [docs/teamorganisation.md](docs/teamorganisation.md) dokumentiert.
 
 ## Architektur
-Wird ergänzt.
+
+Das AlpineService Portal ist als integriertes Container-Projekt geplant.
+
+Die vorgesehene Architektur besteht aus drei Hauptkomponenten:
+
+- **Frontend:** Benutzeroberfläche und Reverse Proxy.
+- **API:** Verarbeitung der Anfragen und Kommunikation mit der Datenbank.
+- **Datenbank:** PostgreSQL zur dauerhaften Speicherung der Daten.
+
+Der vorgesehene Datenfluss lautet:
+
+`Client --> Frontend/Reverse Proxy --> API --> PostgreSQL-Datenbank`
+
+**Aktueller Stand:** Die Datenbank und die API sind als einzelne Komponenten vorhanden. Die vollständige Integration des Frontends und der API in die zentrale Docker-Compose-Umgebung ist noch offen.
 
 ## Netzwerk und Sicherheit
-Wird ergänzt.
+
+Das geplante Netzwerk besteht aus zwei getrennten Docker-Netzwerken:
+
+- `frontend-net`: Kommunikation zwischen Frontend und API.
+- `backend-net`: Kommunikation zwischen API und Datenbank.
+
+Die Datenbank soll nicht direkt über einen Host-Port erreichbar sein. Die API verwendet einen eingeschränkten Datenbankbenutzer (`api_user`).
+
+Passwörter und API-Schlüssel werden über lokale Secret-Dateien bereitgestellt. Diese Dateien dürfen nicht ins GitHub-Repository hochgeladen werden.
+
+**Aktueller Stand:** Die Netzwerktopologie und Sicherheitsmassnahmen sind dokumentiert. Die vollständige Umsetzung und Überprüfung in der zentralen Compose-Datei stehen noch aus.
 
 ## Frontend und Reverse Proxy
 Wird ergänzt.
@@ -132,7 +155,27 @@ Die Messung im Gesamtsystem und die Abstimmung der Limits mit Person 6 stehen no
 Vorgehen in fünf Schritten (Status, Logs, Health-Details, Netze, Ressourcen) und eine Tabelle mit typischen Fehlern, Ursachen und Lösungen: [`docs/troubleshooting.md`](docs/troubleshooting.md). Das Protokoll einer konkreten Störung (Ablauf, Ursache, Retest): [`docs/stoerungsprotokoll.md`](docs/stoerungsprotokoll.md). Die Störung der Lehrperson ist noch nicht dokumentiert (`TODO`).
 
 ## Tests
-Wird ergänzt.
+
+Für das AlpineService Portal wurde ein Testkonzept erstellt.
+
+Die bisherigen Einzeltests umfassen:
+
+- Datenbankstart und Healthcheck.
+- Datenbankbenutzer und Berechtigungen.
+- Datenbankpersistenz nach Neustart.
+- Backup und Wiederherstellung.
+- API-Endpunkte und CRUD-Funktionen.
+- API-Healthcheck und Verhalten bei Datenbankausfall.
+
+Die Nachweise befinden sich in den Ordnern:
+
+- `evidence/api/`
+- `evidence/datenbank/`
+- `evidence/monitoring/`
+
+**Aktueller Stand:** Einzeltests für API und Datenbank sind dokumentiert. Die vollständigen Integrationstests mit Frontend, API und Datenbank in einer gemeinsamen Docker-Compose-Umgebung sind noch offen.
+
+Die Testergebnisse dürfen erst nach erfolgreicher Durchführung als bestanden markiert werden.
 
 ## Backup und Wiederherstellung
 Wird ergänzt.

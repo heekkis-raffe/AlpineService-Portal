@@ -1,7 +1,7 @@
 # Störungsprotokoll
 
 **Projekt:** AlpineService Portal (LB3 Modul 169)
-**Rolle:** Person 7 koordiniert und protokolliert, alle helfen bei der Analyse.
+**Rolle:** Person 7 ist für Monitoring, Betrieb, Fehlersuche und die Dokumentation der Containerumgebung verantwortlich.
 **Kriterium:** 7 – Fehlersuche und Wiederherstellung (10 P)
 
 
@@ -21,7 +21,7 @@ Die Analyse folgt dem Datenfluss, Schicht für Schicht:
 6. **Korrektur durchführen:** Nur eine Änderung auf einmal und dokumentieren.
 7. **Retest:** Vollständiger Test nach Abschnitt 4, nicht nur der eine Fehler.
 
-Rollen: Person 7 leitet die Analyse und führt das Protokoll. Die jeweils zuständige Person hilft bei ihrem Service (Person 3 Frontend, Person 4 API, Person 5 Datenbank, Person 6 Compose, Person 2 Netz und Sicherheit).
+Rollen:Person 7 koordiniert die Fehlersuche, dokumentiert die Ergebnisse und führt das Störungsprotokoll. Die jeweils zuständige Person unterstützt bei der Analyse ihres Bereichs (Person 3 Frontend, Person 4 API, Person 5 Datenbank, Person 6 Compose und Deployment, Person 2 Netzwerk und Sicherheit). Die Erkenntnisse werden zusammengeführt und in den Betriebs- und Fehlerdokumentationen festgehalten.
 
 ## 2. Checkliste Erstdiagnose
 

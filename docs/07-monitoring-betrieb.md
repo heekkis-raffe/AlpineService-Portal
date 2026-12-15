@@ -182,7 +182,7 @@ Alle Befehle im Terminal der Ubuntu-VM, im Projektordner (dort, wo `compose.yaml
 
 Hinweis: `api` und `db` haben `restart: unless-stopped`. Docker startet sie nach einem Absturz oder nach einem Neustart des Docker-Dienstes automatisch wieder, ausser man hat sie selbst mit `docker compose stop` angehalten.
 
-### 7.4 Aktualisieren (Update)
+### 7.4 Aktualisieren 
 
 Vorgehen nach `04-api.md`, Abschnitt 8:
 
@@ -310,7 +310,7 @@ Bei Bedarf kommt zusätzlich ein Screenshot dazu.
 | `evidence/monitoring/06-logs.txt` | Logauszug (Start, Zugriff, Fehler) |
 | `evidence/fehlersuche/` | Nachweise zur Störung (siehe `stoerungsprotokoll.md`) |
 
-**Nachweise anderer Personen, auf die diese Doku verweist** (nicht kopieren, nur referenzieren):
+**Nachweise anderer Personen, auf die diese Doku verweist**:
 
 | Datei | Von | Verwendet in |
 |---|---|---|

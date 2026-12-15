@@ -4,7 +4,6 @@
 **Rolle:** Person 7 koordiniert und protokolliert, alle helfen bei der Analyse.
 **Kriterium:** 7 – Fehlersuche und Wiederherstellung (10 P)
 
-> Dieses Dokument enthält die Methode, die Checklisten und die leere Vorlage für die Störung, die die Lehrperson auslöst. Die Tabelle in Abschnitt 5 wird erst während der Störungsanalyse ausgefüllt. Es gibt hier noch keine erfundenen Ergebnisse.
 
 ---
 

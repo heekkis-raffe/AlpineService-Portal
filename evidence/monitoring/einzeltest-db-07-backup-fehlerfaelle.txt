@@ -1,0 +1,19 @@
+Di 15 Dez 2026 10:53:36 CET
+--- 1. restore.sh ohne Argument (db laeuft)
+./database/restore.sh: line 4: 1: Aufruf: ./database/restore.sh backups/DATEINAME.sql
+Exit-Code: 1
+--- 2. db gestoppt, dann backup.sh
+ Container tamara-test-db-1  Stopping
+ Container tamara-test-db-1  Stopped
+service "db" is not running
+Exit-Code: 1
+total 4
+-rw-rw-r-- 1 esma esma 2902 Dez 14 11:29 alpine_2026-12-14_112948.sql
+-rw-rw-r-- 1 esma esma    0 Dez 15 10:53 alpine_2026-12-15_105337.sql
+--- 3. db wieder starten
+ Container tamara-test-db-1  Starting
+ Container tamara-test-db-1  Started
+ Container tamara-test-db-1  Waiting
+ Container tamara-test-db-1  Healthy
+NAME               IMAGE                   COMMAND                  SERVICE   CREATED         STATUS                    PORTS
+tamara-test-db-1   postgres:17.12-alpine   "docker-entrypoint.s…"   db        3 minutes ago   Up 11 seconds (healthy)   5432/tcp

@@ -1,0 +1,6 @@
+Di 15 Dez 2026 10:54:42 CET
+81a3eafeaf568806753fa5511fcb7268aca7302edcef42d61c7233fba2f9e69b
+CONTAINER ID   IMAGE                     COMMAND                  CREATED          STATUS                        PORTS     NAMES
+81a3eafeaf56   alpineservice/api:1.0.0   "gunicorn --bind 0.0…"   21 seconds ago   Exited (137) 14 seconds ago             okubay-test-api-klein
+Status=exited Health=unhealthy OOMKilled=true Exit=137 Memory=20971520
+okubay-test-api-klein
